@@ -6,7 +6,7 @@ import type { ChildrenType } from '@/types/component-props'
 import Preloader from '@/components/Preloader'
 
 const TopNavigationBar = lazy(() => import('@/components/layout/TopNavigationBar'))
-const VerticalNavigationBar = lazy(() => import('@/components/layout/VerticalNavigationBar'))
+const HorizontalNavigationBar = lazy(() => import('@/components/layout/HorizontalNavigationBar'))
 
 const AdminLayout = ({ children }: ChildrenType) => {
   return (
@@ -16,7 +16,7 @@ const AdminLayout = ({ children }: ChildrenType) => {
       </Suspense>
 
       <Suspense fallback={<FallbackLoading />}>
-        <VerticalNavigationBar />
+        <HorizontalNavigationBar />
       </Suspense>
 
       <div className="page-content">
