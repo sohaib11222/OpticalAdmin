@@ -82,6 +82,7 @@ const MenuItem = ({ item, className, linkClassName }: SubMenus) => {
 }
 
 const MenuItemLink = ({ item, className }: SubMenus) => {
+  const { search } = useLocation()
   const external = Boolean(item.url && /^https?:\/\//i.test(item.url))
   if (external) {
     return (
@@ -96,8 +97,21 @@ const MenuItemLink = ({ item, className }: SubMenus) => {
       </a>
     )
   }
+
+  const workspaceUrl = () => {
+    if (!item.url?.startsWith('/workspace/')) return item.url ?? ''
+
+    const [path, existingQuery = ''] = item.url.split('?', 2)
+    const query = new URLSearchParams(existingQuery)
+    const activeShop = new URLSearchParams(search).get('shop') ?? sessionStorage.getItem('admin-managed-shop')
+
+    if (!activeShop) return item.url
+    query.set('shop', activeShop)
+    return `${path}?${query.toString()}`
+  }
+
   return (
-    <Link to={item.url ?? ''} target={item.target} className={clsx(className, { disabled: item.isDisabled })}>
+    <Link to={workspaceUrl()} target={item.target} className={clsx(className, { disabled: item.isDisabled })}>
       {item.icon && (
         <span className="nav-icon">
           <IconifyIcon icon={item.icon} />

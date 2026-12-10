@@ -21,12 +21,18 @@ const VerticalNavigationBar = () => {
     agenda: 'agenda.read',
     products: 'products.read',
     inventory: 'stock.read',
+    procurement: 'procurement.read',
     orders: 'orders.read',
+    laboratory: 'laboratory.read',
     sales: 'reports.read',
+    analytics: 'reports.advanced',
     documents: 'files.read',
     imports: 'imports.read',
     reports: 'reports.read',
     settings: 'shop.view',
+    finance: 'accounting.read',
+    fiscal: 'fiscal.read',
+    compliance: 'compliance.read',
     vista: 'integrations.read',
   }
   const menuItems = getMenuItems(t).filter(
