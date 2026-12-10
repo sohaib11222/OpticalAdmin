@@ -63,6 +63,23 @@
     }
 
     .horizontal-nav-dropdown {
+        // The legacy dropdown caret is a Boxicons font glyph. The horizontal
+        // shell must not depend on that optional font being present: render a
+        // small CSS chevron instead so its navigation controls stay legible.
+        > .dropdown-toggle::after {
+            content: '';
+            display: inline-block;
+            position: static;
+            width: .42rem;
+            height: .42rem;
+            margin: -.18rem 0 0 .2rem;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+            font-family: inherit;
+            font-size: inherit;
+        }
+
         .dropdown-menu {
             min-width: 14rem;
             padding: .35rem;
