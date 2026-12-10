@@ -15,6 +15,7 @@ import Communications from '../../../../contracts/operations/Communications'
 import Payments from '../../../../contracts/operations/Payments'
 import Daily from '../../../../contracts/operations/Daily'
 
+// eslint-disable-next-line react-refresh/only-export-components -- Shared pure route helper used by Customers.
 export function workspaceUrl(path: string, shop: number): string {
   const [pathname, search] = path.split('?')
   const params = new URLSearchParams(search)
