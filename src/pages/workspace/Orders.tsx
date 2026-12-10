@@ -115,7 +115,7 @@ function OrderEditor({ order, close, save }: { order?: Order; close: () => void;
   const [product, setProduct] = useState<number | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [items, setItems] = useState<{ product_id: number; quantity: number; name?: string }[]>(
-    order?.items.map((i) => ({ product_id: i.product_id, quantity: i.quantity, name: i.name })) ?? [],
+    order?.items.flatMap((i) => (i.product_id == null ? [] : [{ product_id: i.product_id, quantity: i.quantity, name: i.name }])) ?? [],
   )
   const [key] = useState(crypto.randomUUID())
   return (

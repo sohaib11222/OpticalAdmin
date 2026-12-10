@@ -12,6 +12,7 @@ import Catalog from './Catalog'
 import Orders, { Reporting } from './Orders'
 import Documents from './Documents'
 import { Agenda, Settings } from './AgendaSettings'
+import { Analytics, FinancialAdministration, Laboratory, Procurement } from './Advanced'
 import { errorMessage, Pager, Status, WorkspaceContext, useWorkspaceValue, type ManagedShop } from './shared'
 
 const modules: Record<string, { label: string; permission: string }> = {
@@ -32,6 +33,12 @@ const modules: Record<string, { label: string; permission: string }> = {
   inventory: { label: 'module.inventory', permission: 'stock.read' },
   orders: { label: 'module.orders', permission: 'orders.read' },
   sales: { label: 'module.sales', permission: 'reports.read' },
+  analytics: { label: 'module.analytics', permission: 'reports.advanced' },
+  laboratory: { label: 'module.laboratory', permission: 'laboratory.read' },
+  procurement: { label: 'module.procurement', permission: 'procurement.read' },
+  finance: { label: 'module.finance', permission: 'accounting.read' },
+  fiscal: { label: 'module.fiscal', permission: 'fiscal.read' },
+  compliance: { label: 'module.compliance', permission: 'compliance.read' },
   documents: { label: 'module.documents', permission: 'files.read' },
   imports: { label: 'module.imports', permission: 'imports.read' },
   reports: { label: 'module.reports', permission: 'reports.read' },
@@ -52,7 +59,10 @@ export default function Workspace() {
   const definition = modules[module]
   const requestedShop = params.get('shop')
   useEffect(() => {
-    if (requestedShop) setId(requestedShop)
+    if (requestedShop) {
+      setId(requestedShop)
+      sessionStorage.setItem('admin-managed-shop', requestedShop)
+    }
   }, [requestedShop])
   useEffect(() => {
     if (!canAccessVerifiedAccount(user) || !user.permissions.includes('shops.workspace')) return
@@ -157,7 +167,6 @@ function Selected({ shop, module }: { shop: ManagedShop; module: string }) {
   const value = useWorkspaceValue(shop)
   return (
     <WorkspaceContext.Provider value={value}>
-      {({customers:"customers",optical:"optical",agenda:"agenda",products:"products",inventory:"stock",orders:"orders",documents:"files"} as Record<string,string>)[module] && <OperationsWorkspace module={"output-" + ({customers:"customers",optical:"optical",agenda:"agenda",products:"products",inventory:"stock",orders:"orders",documents:"files"} as Record<string,string>)[module]} />}
       {module === 'dashboard' && !value.can('reports.read') ? <OperationsWorkspace module="daily" compact /> : ['daily', 'employees', 'reminders', 'followups', 'communications', 'payments', 'activity'].includes(module) ? <OperationsWorkspace module={module} /> : module === 'vista-publish' ? <VistaPublishPage /> : module === 'vista' ? (
         <Vista />
       ) : module === 'customers' ? (
@@ -178,6 +187,14 @@ function Selected({ shop, module }: { shop: ManagedShop; module: string }) {
         <Agenda />
       ) : module === 'settings' ? (
         <Settings />
+      ) : module === 'laboratory' ? (
+        <Laboratory />
+      ) : module === 'procurement' ? (
+        <Procurement />
+      ) : module === 'finance' || module === 'fiscal' || module === 'compliance' ? (
+        <FinancialAdministration initial={module as 'finance' | 'fiscal' | 'compliance'} />
+      ) : module === 'analytics' ? (
+        <Analytics />
       ) : (
         <Reporting dashboard={module === 'dashboard'} />
       )}
